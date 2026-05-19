@@ -1,0 +1,41 @@
+name: hashline plugin CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Verify hashline.py
+        run: python hashline.py --version
+
+      - name: Core tests (42)
+        run: python test_hashline.py --verbose
+
+      - name: Regression tests (22)
+        run: python regression_tests.py
+
+      - name: Stress tests (39)
+        run: python stress_test.py
+
+      - name: Deep edge tests (27)
+        run: python deeper_tests.py
+
+      - name: Bundle check
+        run: python -c "import json; json.load(open('package.json')); print('[OK] package.json OK')"

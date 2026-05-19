@@ -1,0 +1,20 @@
+{
+  "name": "@opencode-ai/plugin-hashline",
+  "version": "0.3.0",
+  "description": "Hash-anchored editing plugin for OpenCode — more reliable than str_replace",
+  "keywords": ["opencode", "plugin", "hashline", "edit", "hash-anchored"],
+  "license": "MIT",
+  "main": "src/hashline.ts",
+  "type": "module",
+  "files": [
+    "src/",
+    "hashline.py",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "python hashline.py --version"
+  },
+  "dependencies": {
+    "@opencode-ai/plugin": "^0.1.0"
+  }
+}
